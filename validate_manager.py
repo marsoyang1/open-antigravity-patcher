@@ -83,8 +83,29 @@ def main():
         assert not Path(str(independent) + manager.BAK_EXT).exists()
         report['independently_patched_copy_status'] = 'patched'
 
-        signature = bytes.fromhex('80 78 08 00 74 2d 48 8b 94 24 90 00 00 00 48 89 50 60')
-        for name, data in [('missing', b'unknown build'), ('duplicate', signature + b'\0' + signature)]:
+        signatures = {}
+        for displacement in (0x88, 0x90):
+            signature = bytes.fromhex('80 78 08 00 74 2d 48 8b 94 24') + bytes([displacement]) + bytes.fromhex('00 00 00 48 89 50 60')
+            signatures[displacement] = signature
+            fixture = Path(temp) / f'supported-{displacement:x}.bin'
+            fixture.write_bytes(signature)
+            assert manager.get_status(str(fixture))[0] == 'unpatched'
+            with patch.object(cli, 'confirmed', return_value=True), \
+                 patch.object(manager, 'handle_patch_failure', side_effect=AssertionError('Unexpected patch failure')):
+                manager.do_patch_manager(str(fixture))
+                assert fixture.read_bytes() == manager.MANAGER_GATE_X64.fix + signature[6:]
+                assert manager.get_status(str(fixture))[0] == 'patched'
+                manager.do_restore_manager(str(fixture))
+                assert fixture.read_bytes() == signature
+                assert manager.get_status(str(fixture))[0] == 'unpatched'
+        report['supported_disp32_fixture_round_trips'] = ['0x88', '0x90']
+
+        unsupported = bytes.fromhex('80 78 08 00 74 2d 48 8b 94 24 80 00 00 00 48 89 50 60')
+        invalid_cases = [('missing', b'unknown build'), ('unsupported-stack-slot', unsupported)]
+        for displacement, signature in signatures.items():
+            invalid_cases.append((f'duplicate-{displacement:x}', signature + b'\0' + signature))
+        invalid_cases.append(('mixed-duplicate', signatures[0x88] + b'\0' + signatures[0x90]))
+        for name, data in invalid_cases:
             fixture = Path(temp) / (name + '.bin')
             fixture.write_bytes(data)
             assert manager.get_status(str(fixture))[0] == 'unknown'
@@ -99,6 +120,7 @@ def main():
             assert fixture.read_bytes() == data
             assert not Path(str(fixture) + manager.BAK_EXT).exists()
         report['missing_and_duplicate_signatures'] = 'refused_without_writing'
+        report['unsupported_and_mixed_duplicate_signatures'] = 'refused_without_writing'
 
     report['real_sha256_after'] = sha256(real)
     assert report['real_sha256_after'] == original_hash

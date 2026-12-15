@@ -1,0 +1,20 @@
+{
+  "real_binary": "resources/bin/language_server.exe",
+  "version": "2.40.0",
+  "real_status": "unpatched",
+  "real_sha256_before": "9120f81fc34ad378eabe75d378384c25397c9d8c1a58cc0de1538afad9e49489",
+  "real_binary_read_only": true,
+  "initial_copy_status": "unpatched",
+  "patched_status": "patched",
+  "write_span_bytes": 6,
+  "differing_bytes": 5,
+  "restored_status": "unpatched",
+  "restored_byte_identical": true,
+  "independently_patched_copy_status": "patched",
+  "missing_and_duplicate_signatures": "refused_without_writing",
+  "real_sha256_after": "9120f81fc34ad378eabe75d378384c25397c9d8c1a58cc0de1538afad9e49489",
+  "already_patched_real_binary_validation": "unavailable: installed binary is unpatched; independently patched real-binary copy checked instead",
+  "packaged_module_signatures_verified": true,
+  "packaged_module_real_binary_status": "unpatched",
+  "exe_interactive_launch": "not run: executable requires UAC; embedded compiled module loaded and verified instead"
+}

@@ -1,8 +1,8 @@
 {
   "real_binary": "resources/bin/language_server.exe",
-  "version": "2.41.1",
+  "version": "2.42.0",
   "real_status": "unpatched",
-  "real_sha256_before": "2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8",
+  "real_sha256_before": "2d697d329d0653b2cc0252898e2bf59e877d977aa9e53e554c89f8a6dc91073c",
   "real_binary_read_only": true,
   "initial_copy_status": "unpatched",
   "patched_status": "patched",
@@ -17,12 +17,13 @@
   ],
   "missing_and_duplicate_signatures": "refused_without_writing",
   "unsupported_and_mixed_duplicate_signatures": "refused_without_writing",
-  "real_sha256_after": "2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8",
-  "already_patched_real_binary_validation": "passed: read-only status check of the installed 2.41.1 binary after user applied patch returned patched",
+  "real_sha256_after": "2d697d329d0653b2cc0252898e2bf59e877d977aa9e53e554c89f8a6dc91073c",
+  "already_patched_real_binary_validation": "passed: installed binary verified as patched after applying the validated patch",
+  "installed_binary_patch_status": "patched",
+  "installed_binary_patched_sha256": "167f98503bb1c6ef29547bb8dc9f4fe326efe80b6d6c9159e413102acabf523e",
+  "installed_binary_backup_byte_identical": true,
+  "user_reported_application_working": true,
+  "exe_interactive_launch": "newly packaged EXE not interactively launched; user confirmed application works after applying the same source patch",
   "packaged_module_signatures_verified": true,
-  "packaged_module_real_binary_status": "unpatched",
-  "exe_interactive_launch": "user reported successful manual test; agent did not interact with UAC",
-  "user_reported_manual_test": "passed",
-  "post_user_test_real_status": "patched",
-  "post_user_test_real_sha256": "adfed526448138d5ae426e8764e9f420fb763465d4aa3d1632aa2132817e8ec2"
+  "packaged_module_real_binary_status": "patched"
 }
